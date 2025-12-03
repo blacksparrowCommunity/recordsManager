@@ -1,0 +1,116 @@
+<app-header></app-header>
+
+<div class="border">
+  <div class="admin-top">
+    <button matButton="elevated" (click)="openAdd()">Add nominee</button>
+    <button matButton="elevated"  (click)="openDeletedModal()">View Deleted Nominee</button>
+    <button matButton="elevated"  (click)="downloadExcel()">Download excel report</button>
+  </div>
+</div>
+
+
+
+<div *ngIf="loading">Loading...</div>
+<div class="border">
+
+  <table class="table table-bordered table-striped" *ngIf="!loading">
+    <thead>
+    <tr>
+      <th>Nomination ID</th>
+      <th>Full Name</th>
+      <th>Mobile</th>
+      <th>Nomination Date</th>
+      <th>Status</th>
+      <th style="text-align: center;">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let r of nominees">
+      <td>{{ r.nominationId }}</td>
+      <td>{{ r.fullName }}</td>
+      <td>{{ r.mobile }}</td>
+      <td>{{ r.nominationDate | date:'yyyy-MM-dd' }}</td>
+      <td>{{ r.status }}</td>
+      <td style="text-align: center; vertical-align: middle;">
+        <button mat-fab (click)="openEdit(r)"><img src="edit.png" alt="" style="width: 100%; height: 100%; margin: 0;"></button>
+        <button mat-fab (click)="confirmDelete(r)"><img src="delete.png" alt="" style="width: 100%; height: 100%; margin: 0;"></button>
+      </td>
+    </tr>
+    <tr *ngIf="nominees.length === 0">
+      <td colspan="6">No records</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Add/Edit Modal -->
+<div class="modal" *ngIf="showAddEdit">
+  <div class="modal-content">
+    <h3>{{ isEdit ? 'Edit Nominee' : 'Add Nominee' }}</h3>
+    <div class="form-row">
+       <mat-form-field appearance="fill">
+         <mat-label>First Name</mat-label>
+         <input matInput [(ngModel)]="form.firstName" />
+        </mat-form-field>
+    </div>
+    <div class="form-row">
+      <mat-form-field appearance="fill">
+        <mat-label>Last Name</mat-label>
+        <input matInput [(ngModel)]="form.lastName" />
+      </mat-form-field>
+    </div>
+    <div class="form-row">
+      <mat-form-field appearance="fill">
+        <mat-label>Mobile</mat-label>
+        <input matInput type="number" [(ngModel)]="form.mobile" />
+      </mat-form-field>
+      </div>
+    <div class="form-row">
+      <mat-form-field appearance="fill">
+        <mat-label>Nomination Date</mat-label>
+        <input matInput [matDatepicker]="picker" type="" [(ngModel)]="form.nominationDate">
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <!-- <input type="date" [(ngModel)]="form.nominationDate" /> -->
+      </mat-form-field>
+    </div>
+
+    <div class="modal-actions">
+      <button matButton="elevated"   (click)="submitForm()">{{ isEdit ? 'Save' : 'Submit' }}</button>
+      <button matButton="elevated"  (click)="closeAddEdit()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Deleted modal -->
+<div class="modal" *ngIf="showDeletedModal">
+  <div class="modal-content">
+    <h3>Deleted Nominees</h3>
+    <div class="border">
+      <table class="table table-bordered table-striped">
+        <thead>
+          <tr><th>OriginalId</th><th>Full Name</th><th>Mobile</th><th>Nomination Date</th><th>Deleted At</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let d of deletedRows">
+            <td>{{ d.nominationId }}</td>
+            <td>{{ d.firstName }} {{ d.lastName }}</td>
+            <td>{{ d.mobile }}</td>
+            <td>{{ d.nominationDate | date:'yyyy-MM-dd' }}</td>
+            <td>{{ d.deletedAt | date:'yyyy-MM-dd HH:mm' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <br>
+    <div class="pagination">
+      <button matButton="elevated"  [disabled]="deletedPage<=1" (click)="deletedPageChange(deletedPage-1)">Prev</button>
+      <span>Page {{deletedPage}} / {{ Math.ceil(deletedTotal / deletedLimit) || 1 }}</span>
+      <button matButton="elevated"  [disabled]="deletedPage >= Math.ceil(deletedTotal / deletedLimit)" (click)="deletedPageChange(deletedPage+1)">Next</button>
+    </div>
+<br>
+    <div class="modal-actions">
+      <button matButton="elevated"  (click)="closeDeletedModal()">Close</button>
+    </div>
+  </div>
+</div>
+</div>

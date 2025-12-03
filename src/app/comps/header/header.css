@@ -1,0 +1,33 @@
+.header {
+  width: 100%;
+  padding: 15px;
+  background: #003a6c;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logout-btn {
+  background: #ff4747;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  margin-right: 28px;
+}
+.logout-btn:hover {
+  background: #d93d3d;
+}
+
+.title {
+  color: #d24d57;
+  /* Gradient-like effect for 'Digital' */
+  background: linear-gradient(90deg, #d24d57, #00aaff);
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: colorShift 3s infinite alternate ease-in-out;
+  background-clip: text;
+  font-size: large;
+}

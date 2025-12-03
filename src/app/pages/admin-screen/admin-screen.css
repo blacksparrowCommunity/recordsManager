@@ -1,0 +1,154 @@
+::ng-deep ::-webkit-scrollbar { display: none; }
+
+.admin-top { margin: 12px 0; gap:8px; }
+.admin-top button { margin-right:8px; }
+
+.grid { width:100%; border-collapse: collapse; margin-top:12px; }
+.grid th, .grid td { border:1px solid #ddd; padding:8px; text-align:left; }
+
+.modal {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.4);
+}
+.modal-content {
+  background: #fff; padding:16px; border-radius:6px; min-width: 420px;
+}
+.form-row { margin-bottom:10px; }
+.form-row label { display:block; margin-bottom:4px; font-weight:600; }
+.modal-actions { margin-top:12px; display:flex; gap:8px; justify-content:flex-end; }
+.pagination { margin-top:10px; display:flex; gap:8px; align-items:center; }
+
+::ng-deep .mat-accent.mat-mdc-fab,
+::ng-deep .mat-accent.mat-mdc-mini-fab {
+  padding: 5px;
+  margin: 5px 0 5px 5px;
+  width: 28px;
+  height: 28px;
+  background-color: transparent;
+}
+
+.border {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow-x: auto;
+  /* font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif; */
+ 
+
+  box-shadow: 1px 1px 10px 2px rgb(200, 200, 200);
+  margin-top: 15px;
+  background-color: rgb(255, 255, 255);
+  padding: 0;
+}
+.table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: auto;
+  color: #000;
+  text-align: center;
+}
+.table th,
+.table td {
+  vertical-align: middle;
+  font-size: small;
+  border: 1px solid transparent;
+  background-color: transparent;
+  max-width: 350px;
+  padding: 8px 10px;
+}
+.table th {
+  background-color: #003a6c;
+  color: #fff;
+  font-weight: 300;
+}
+
+
+.pagination {
+  position: relative;
+  display: inline;
+  width: 100%;
+  padding: 16px;
+  align-items: center;
+}
+
+.pagination button {
+  width: 100px;
+  height: 30px;
+  display: inline-block;
+  margin: 10px;
+  border-radius: 8px;
+}
+
+.modal-actions button {
+  width: 100px;
+  height: 30px;
+  display: inline-block;
+  margin: 10px;
+  border-radius: 8px;
+}
+
+.admin-top button{
+  width: 200px;
+  border-radius: 8px;
+}
+
+
+::ng-deep .mdc-button {
+  width: 100px;
+}
+
+/* hide some small material helpers */
+::ng-deep .mat-select-search-no-entries-found,
+::ng-deep .mat-select-search-clear,
+::ng-deep .mdc-line-ripple,
+::ng-deep .mat-mdc-form-field-subscript-wrapper,
+::ng-deep .mat-mdc-icon-button .mat-icon {
+  display: none;
+}
+
+::ng-deep mat-label { font-size: small; }
+
+/* fab / mini-fab tweaks */
+::ng-deep .mat-accent.mat-mdc-fab,
+::ng-deep .mat-accent.mat-mdc-mini-fab {
+  padding: 5px;
+  margin: 5px 0 5px 5px;
+  width: 28px;
+  height: 28px;
+  background-color: transparent;
+}
+
+/* small helper containers */
+.delete-icon { margin: 0; justify-content: center; }
+
+::ng-deep .example-button-container {
+  background-color: transparent;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+mat-form-field {
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  font-size: small;
+  border-radius: 10px;
+  margin: 0;
+  box-shadow: 1px 1px 2px grey;
+}
+
+/* unify text-field wrapper styling (Material MDC) */
+::ng-deep .mat-mdc-text-field-wrapper,
+::ng-deep .mat-mdc-form-field-type-mat-select:not(.mat-form-field-disabled) .mat-mdc-text-field-wrapper {
+  width: 100%;
+  height: 100%;
+  background-color: #fff !important;
+  border-radius: 10px !important;
+  box-shadow: 1px 16px 32px rgb(197 197 197);
+  font-size: small;
+  padding: 0 16px;
+}
